@@ -45,7 +45,6 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 
   <style>
-    
     :root {
       --pearl: #FFFDF8;
       --ivory: #FAF7F0;
@@ -79,6 +78,34 @@
       overflow-x: clip;
       min-height: 100%;
       -webkit-text-size-adjust: 100%;
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
+    }
+
+    #cert-img {
+      -webkit-user-select: auto;
+      user-select: auto;
+      -webkit-touch-callout: default;
+    }
+
+    #anti-inspect-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 999999;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      text-align: center;
+      background: radial-gradient(circle at 50% 24%, #1D3F73 0%, #11274A 52%, #08152B 100%);
+      color: #FFFDF8;
+    }
+
+    #anti-inspect-overlay.is-active {
+      display: flex;
     }
 
     body.intro-locked {
@@ -797,6 +824,96 @@
 
 <body class="intro-locked bg-pearl text-inkSoft selection:bg-butter selection:text-deepHoney">
 
+  <div id="anti-inspect-overlay" role="alertdialog" aria-modal="true" aria-label="Inspection blocked">
+    <div style="max-width: 420px;">
+      <p style="font-family: 'Quicksand', sans-serif; font-size: 0.75rem; letter-spacing: 0.24em; text-transform: uppercase; color: #FFE066; margin-bottom: 0.75rem;">
+        ✦ No Peeking ✦
+      </p>
+      <h2 style="font-family: 'Dancing Script', cursive; font-size: 2.75rem; line-height: 1.15; color: #FFFFFF; margin: 0 0 0.75rem;">
+        Don’t Spoil the Magic ♡
+      </h2>
+      <p style="font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: 1.25rem; color: #DCEBFA; line-height: 1.6; margin: 0;">
+        Please close developer tools to return to your Christmas surprise.
+      </p>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      const overlay = document.getElementById('anti-inspect-overlay');
+      const isTouchDevice = 'ontouchstart' in window && (navigator.maxTouchPoints || 0) > 0;
+      let devtoolsOpen = false;
+
+      function setBlocked(active) {
+        if (devtoolsOpen === active) return;
+        devtoolsOpen = active;
+        if (overlay) overlay.classList.toggle('is-active', active);
+
+        const intro = document.getElementById('intro-overlay');
+        const main = document.getElementById('main-content');
+        if (intro) intro.style.visibility = active ? 'hidden' : '';
+        if (main) main.style.visibility = active ? 'hidden' : '';
+      }
+
+      document.addEventListener('contextmenu', (e) => {
+        if (e.target && e.target.id === 'cert-img') return;
+        e.preventDefault();
+      });
+
+      ['copy', 'cut', 'selectstart', 'dragstart'].forEach((evt) => {
+        document.addEventListener(evt, (e) => {
+          if (e.target && e.target.id === 'cert-img') return;
+          e.preventDefault();
+        });
+      });
+
+      document.addEventListener('keydown', (e) => {
+        const key = (e.key || '').toLowerCase();
+        const ctrlOrCmd = e.ctrlKey || e.metaKey;
+
+        const isF12 = e.key === 'F12' || e.keyCode === 123;
+        const isDevToolsCombo =
+          (ctrlOrCmd && e.shiftKey && ['i', 'j', 'c', 'k'].includes(key)) ||
+          (e.metaKey && e.altKey && ['i', 'j', 'c', 'u'].includes(key));
+        const isSourceOrSave = ctrlOrCmd && ['u', 's'].includes(key);
+
+        if (isF12 || isDevToolsCombo || isSourceOrSave) {
+          e.preventDefault();
+          e.stopPropagation();
+          return false;
+        }
+      }, true);
+
+      function checkWindowDelta() {
+        if (isTouchDevice || window.outerWidth === 0 || window.outerHeight === 0) return false;
+        const widthDiff = window.outerWidth - window.innerWidth;
+        const heightDiff = window.outerHeight - window.innerHeight;
+        return widthDiff > 180 || heightDiff > 180;
+      }
+
+      function checkDebuggerTrap() {
+        const start = performance.now();
+        (function () {}).constructor('debugger')();
+        return performance.now() - start > 120;
+      }
+
+      setInterval(() => {
+        if (document.hidden) return;
+        const detected = checkWindowDelta() || checkDebuggerTrap();
+        setBlocked(detected);
+        if (detected && console && console.clear) {
+          try { console.clear(); } catch (_) {}
+        }
+      }, 1000);
+
+      window.addEventListener('resize', () => {
+        if (!devtoolsOpen && checkWindowDelta()) setBlocked(true);
+      });
+    })();
+  </script>
+
   <audio id="bg-music" src="Wi$h Li$t.mp3" autoplay loop playsinline preload="auto"></audio>
 
   <div id="christmas-garland" class="christmas-garland" aria-hidden="true"></div>
@@ -937,7 +1054,7 @@
             ✿ Blooms Awakened: <span id="bloom-count">0</span>
           </div>
 
-          <div class="absolute top-3 right-3 sm:top-4 sm:right-4 pointer-events-none px-3 py-1.5 rounded-full bg-snowMist/92 backdrop-blur-sm border border-frostBlue/50 text-[11px] sm:text-xs font-semibold text-royalBlue shadow-sm">
+          <div class="absolute top-3 right-3 sm:top-4 sm:right-4 pointer-events-none px-3.5 py-1.5 rounded-full bg-snowMist/92 backdrop-blur-sm border border-frostBlue/50 text-[11px] sm:text-xs font-semibold text-royalBlue shadow-sm">
             ✦ Stars Lit: <span id="star-count">0</span>
           </div>
 
@@ -1436,7 +1553,7 @@
         },
 
         certificate: {
-          recipientName: 'My Yajaira', // Type her name here
+          recipientName: 'My Yajaira',
           askedBy: 'Ray',
           question: 'Will you be my Christmas?',
         },
@@ -4780,3 +4897,4 @@
   </script>
 </body>
 </html>
+```[cite: 1]
