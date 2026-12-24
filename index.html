@@ -1429,8 +1429,10 @@
         unlockDateISO: '2026-12-25T00:00:00+08:00',
 
         music: {
-          src: 'KAMPANA NG SIMBAHAN.mp3',
+          countdownSrc: 'KAMPANA NG SIMBAHAN.mp3',
+          primarySrc: 'Wi$h Li$t.mp3',
           targetVolume: 0.62,
+          fadeDurationMs: 1800,
         },
 
         certificate: {
@@ -1580,57 +1582,99 @@
       ];
 
       const bgMusic = document.getElementById('bg-music');
+      let musicPhase = 'countdown';
+      let musicSwitchStarted = false;
+      let musicFadeFrame = null;
+
       if (bgMusic) {
-        if (CHRISTMAS_CONFIG.music.src) {
-          bgMusic.src = CHRISTMAS_CONFIG.music.src;
-        }
+        bgMusic.src = CHRISTMAS_CONFIG.music.countdownSrc;
         bgMusic.muted = false;
         bgMusic.defaultMuted = false;
         bgMusic.autoplay = true;
         bgMusic.loop = true;
+        bgMusic.preload = 'auto';
+        bgMusic.volume = CHRISTMAS_CONFIG.music.targetVolume;
       }
 
-      function fadeAudioVolumeIn(audioEl, targetVolume, durationMs = 2000) {
+      function fadeAudioVolume(audioEl, from, to, durationMs, onComplete) {
         if (!audioEl) return;
-        const start = performance.now();
-        audioEl.volume = 0;
+        if (musicFadeFrame) cancelAnimationFrame(musicFadeFrame);
+        const startedAt = performance.now();
+        const duration = Math.max(1, durationMs);
+        audioEl.volume = from;
+
         function step(now) {
-          const p = Math.min(1, (now - start) / durationMs);
-          audioEl.volume = Math.max(0, Math.min(1, targetVolume * p));
-          if (p < 1 && !audioEl.paused) {
-            requestAnimationFrame(step);
+          const progress = Math.min(1, (now - startedAt) / duration);
+          audioEl.volume = Math.max(0, Math.min(1, from + (to - from) * progress));
+          if (progress < 1) {
+            musicFadeFrame = requestAnimationFrame(step);
+          } else {
+            musicFadeFrame = null;
+            if (typeof onComplete === 'function') onComplete();
           }
         }
-        requestAnimationFrame(step);
+        musicFadeFrame = requestAnimationFrame(step);
       }
 
       function tryAutoplayMusic() {
         if (!bgMusic || document.hidden) return;
         if (!bgMusic.paused && !bgMusic.muted) return;
+
         try {
           bgMusic.muted = false;
           bgMusic.defaultMuted = false;
-          if (!state.audioFadedIn) {
-            bgMusic.volume = CHRISTMAS_CONFIG.music.targetVolume;
-          }
           const playPromise = bgMusic.play();
-          if (playPromise && typeof playPromise.then === 'function') {
-            playPromise
-              .then(() => {
-                if (!state.audioFadedIn) {
-                  state.audioFadedIn = true;
-                  fadeAudioVolumeIn(bgMusic, CHRISTMAS_CONFIG.music.targetVolume, 1800);
-                }
-              })
-              .catch(() => {
-              });
+          if (playPromise && typeof playPromise.catch === 'function') {
+            playPromise.catch(() => {
+            });
           }
         } catch (_) {
         }
       }
 
+      function switchToPrimaryMusic() {
+        if (!bgMusic || musicSwitchStarted || musicPhase === 'primary') return;
+        musicSwitchStarted = true;
+        musicPhase = 'switching';
+
+        const startPrimaryTrack = () => {
+          bgMusic.pause();
+          bgMusic.src = CHRISTMAS_CONFIG.music.primarySrc;
+          bgMusic.load();
+          bgMusic.loop = true;
+          bgMusic.volume = 0;
+          musicPhase = 'primary';
+
+          if (document.hidden) return;
+          const playPromise = bgMusic.play();
+          if (playPromise && typeof playPromise.then === 'function') {
+            playPromise.then(() => {
+              fadeAudioVolume(
+                bgMusic,
+                0,
+                CHRISTMAS_CONFIG.music.targetVolume,
+                CHRISTMAS_CONFIG.music.fadeDurationMs
+              );
+            }).catch(() => {
+            });
+          }
+        };
+
+        if (bgMusic.paused) {
+          startPrimaryTrack();
+        } else {
+          fadeAudioVolume(
+            bgMusic,
+            bgMusic.volume,
+            0,
+            CHRISTMAS_CONFIG.music.fadeDurationMs,
+            startPrimaryTrack
+          );
+        }
+      }
+
       if (bgMusic) {
-        bgMusic.addEventListener('canplay', tryAutoplayMusic, { once: true });
+        bgMusic.addEventListener('canplay', tryAutoplayMusic);
       }
       ['pointerdown', 'pointerup', 'touchend', 'click', 'keydown'].forEach((evtName) => {
         window.addEventListener(evtName, tryAutoplayMusic, { capture: true, passive: true });
@@ -2308,6 +2352,7 @@
           }
 
           if (remainingMs <= 0) {
+            switchToPrimaryMusic();
             if (countdownInterval) {
               clearInterval(countdownInterval);
               countdownInterval = null;
