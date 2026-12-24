@@ -5,12 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
   <title>Yajaira</title>
 
-  <!-- Romantic Editorial Typography: Dancing Script, Cormorant Garamond, Quicksand -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Dancing+Script:wght@500;600;700&family=Quicksand:wght@400;500;600&display=swap" rel="stylesheet" />
 
-  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -44,13 +42,10 @@
     };
   </script>
 
-  <!-- Three.js r128 CDN -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 
   <style>
-    /* ============================================================
-       LUXURY WHITE, SUNSHINE-YELLOW & CHRISTMAS-BLUE TOKENS
-       ============================================================ */
+    
     :root {
       --pearl: #FFFDF8;
       --ivory: #FAF7F0;
@@ -86,7 +81,6 @@
       -webkit-text-size-adjust: 100%;
     }
 
-    /* Lock scrolling while Countdown/Opening Surprise is active */
     body.intro-locked {
       overflow: hidden;
       height: 100vh;
@@ -111,7 +105,6 @@
       background: var(--sun-gold);
     }
 
-    /* Soft Warm Sunlit & Winter-Blue Aura */
     .christmas-bouquet-aura {
       background: radial-gradient(
         circle at 50% 45%,
@@ -121,9 +114,6 @@
       );
     }
 
-    /* ============================================================
-       CHRISTMAS NIGHT SKY, LIGHTS & UNLOCK FX
-       ============================================================ */
     .christmas-night-bg {
       background: radial-gradient(circle at 50% 24%, #1D3F73 0%, #11274A 52%, #08152B 100%);
       transition: background 1.8s ease, filter 1.6s ease;
@@ -132,7 +122,6 @@
       background: radial-gradient(circle at 50% 35%, #4A7CC2 0%, #244C86 48%, #142E56 100%);
     }
 
-    /* Short screens: ensure countdown gate never clips at the top */
     #intro-overlay {
       justify-content: flex-start;
     }
@@ -155,7 +144,6 @@
       animation-delay: var(--twinkle-delay, 0s);
     }
 
-    /* Delicate Top Christmas String Lights */
     @keyframes bulbGlow {
       0%, 100% { opacity: 0.65; transform: scale(0.94); }
       50% { opacity: 1; transform: scale(1.14); }
@@ -206,7 +194,6 @@
       box-shadow: 0 0 10px 3px rgba(255, 255, 255, 0.85);
     }
 
-    /* Gentle Bouquet Sway on Countdown & Finale */
     @keyframes bouquetSway {
       0%, 100% { transform: rotate(-2.4deg) translateY(0px); }
       50% { transform: rotate(2.4deg) translateY(-5px); }
@@ -220,7 +207,6 @@
       filter: drop-shadow(0 0 28px rgba(255, 224, 102, 0.6));
     }
 
-    /* Glass Countdown Digit Tile */
     .countdown-tile {
       background: rgba(255, 255, 255, 0.11);
       backdrop-filter: blur(12px);
@@ -229,7 +215,6 @@
       box-shadow: 0 12px 30px rgba(6, 17, 36, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.22);
     }
 
-    /* Frosted Winter-Blue & Gold Editorial Cards */
     .winter-card {
       background: linear-gradient(155deg, rgba(255, 255, 255, 0.96) 0%, rgba(244, 249, 255, 0.94) 55%, rgba(255, 249, 230, 0.94) 100%);
       border: 1px solid rgba(108, 160, 220, 0.36);
@@ -243,7 +228,6 @@
       box-shadow: 0 18px 40px rgba(39, 83, 154, 0.14), 0 0 22px rgba(255, 224, 102, 0.25);
     }
 
-    /* Interactive Glowing North Star */
     @keyframes northStarPulse {
       0%, 100% { transform: scale(1) rotate(0deg); filter: drop-shadow(0 0 18px rgba(255, 224, 102, 0.85)); }
       50% { transform: scale(1.1) rotate(6deg); filter: drop-shadow(0 0 34px rgba(255, 224, 102, 1)); }
@@ -252,7 +236,6 @@
       animation: northStarPulse 3.6s ease-in-out infinite;
     }
 
-    /* Floating Romantic Whisper */
     @keyframes whisperFloat {
       0% { opacity: 0; transform: translate(-50%, 8px) scale(0.86); }
       18% { opacity: 1; transform: translate(-50%, -10px) scale(1); }
@@ -278,7 +261,6 @@
       animation: whisperFloat 2.45s ease-out forwards;
     }
 
-    /* White Butterfly Wing Flapping (2D Ambient Layer) */
     @keyframes flapLeft {
       0%, 100% { transform: scaleX(1) rotateY(0deg); }
       50% { transform: scaleX(0.26) rotateY(68deg); }
@@ -303,7 +285,6 @@
       animation: flapRight var(--flap-speed, 0.34s) ease-in-out infinite;
     }
 
-    /* Soft Golden CTA Pulse */
     @keyframes ctaGlow {
       0%, 100% {
         box-shadow: 0 8px 28px rgba(244, 196, 48, 0.25), 0 0 0 0 rgba(255, 224, 102, 0.45);
@@ -316,7 +297,6 @@
       animation: ctaGlow 2.9s ease-in-out infinite;
     }
 
-    /* Gentle Floating Scroll Prompt */
     @keyframes gentleBob {
       0%, 100% { transform: translateY(0); }
       50% { transform: translateY(6px); }
@@ -325,9 +305,6 @@
       animation: gentleBob 2.3s ease-in-out infinite;
     }
 
-    /* ============================================================
-       CHOREOGRAPHED ENTRANCE & SCROLL-TRIGGERED REVEAL ANIMATIONS
-       ============================================================ */
     .bouquet-entrance {
       opacity: 0;
       transform: translateY(28px) scale(0.97);
@@ -355,7 +332,6 @@
       transform: translateY(0);
     }
 
-    /* 3D Storybook Rise-From-Tilt Reveal on Scroll */
     .book-scroll-reveal {
       opacity: 0;
       transform: translateY(48px) rotateX(14deg) scale(0.94);
@@ -368,7 +344,6 @@
       transform: translateY(0) rotateX(0deg) scale(1);
     }
 
-    /* Live Handwriting Animation (Wet Golden Ink -> Warm Dried Ink) */
     .letter-meta-item {
       opacity: 0;
       transform: translateY(8px);
@@ -398,7 +373,6 @@
       text-shadow: none;
     }
 
-    /* Animated Golden Calligraphy Quill Nib */
     @keyframes quillScribe {
       0%, 100% { transform: translate(-3px, -34px) rotate(-5deg); }
       35% { transform: translate(-1px, -36px) rotate(4deg); }
@@ -423,7 +397,6 @@
       animation: quillScribe 0.24s ease-in-out infinite;
     }
 
-    /* Inviting Corner Flutter on Page 1 */
     @keyframes pageInviteFlutter {
       0%, 100% { transform: rotateY(0deg); }
       40% { transform: rotateY(-13deg); }
@@ -433,7 +406,6 @@
       animation: pageInviteFlutter 1.35s ease-in-out 1;
     }
 
-    /* Glassmorphic Camera Preset Pills */
     .preset-pill {
       background: rgba(255, 253, 248, 0.88);
       backdrop-filter: blur(10px);
@@ -455,9 +427,6 @@
       box-shadow: 0 6px 18px rgba(201, 146, 14, 0.28);
     }
 
-    /* ============================================================
-       10-PAGE 3D INTERACTIVE CHRISTMAS STORYBOOK STYLES
-       ============================================================ */
     .book-scene {
       perspective: 2200px;
       -webkit-perspective: 2200px;
@@ -570,7 +539,6 @@
       overflow: hidden;
     }
 
-    /* Flat wrapper with perspective ensures z-index strictly controls page stacking */
     .book-sheets-layer {
       position: absolute;
       inset: 0;
@@ -705,7 +673,6 @@
       box-shadow: 0 2px 8px rgba(201, 146, 14, 0.32);
     }
 
-    /* Mobile Single-Page Codex Mode */
     @media (max-width: 767px) {
       .book-hardcover {
         max-width: 440px;
@@ -770,7 +737,6 @@
       }
     }
 
-    /* 3D Canvas Stage: pan-y lets mobile vertical swipe scroll smoothly while horizontal swipe spins 360° */
     #bouquet-3d-stage,
     #bouquet-webgl-canvas {
       touch-action: pan-y;
@@ -783,13 +749,11 @@
       cursor: grabbing;
     }
 
-    /* Yes-Only Christmas Certificate Buttons */
     .yes-btn {
       min-height: 54px;
       width: 100%;
     }
 
-    /* Safe-area & dynamic viewport support */
     .mobile-safe-screen {
       min-height: 100vh;
       min-height: 100dvh;
@@ -800,7 +764,6 @@
       padding-bottom: calc(4.5rem + env(safe-area-inset-bottom));
     }
 
-    /* Honor OS Reduced Motion Preference */
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         animation-duration: 0.01ms !important;
@@ -834,20 +797,15 @@
 
 <body class="intro-locked bg-pearl text-inkSoft selection:bg-butter selection:text-deepHoney">
 
-  <!-- Background Music: No toggle button, unmuted autoplay with smooth fade-in on playback -->
   <audio id="bg-music" src="Wi$h Li$t.mp3" autoplay loop playsinline preload="auto"></audio>
 
-  <!-- Subtle Twinkling White, Sunshine-Yellow & Winter-Blue Christmas Lights -->
   <div id="christmas-garland" class="christmas-garland" aria-hidden="true"></div>
 
-  <!-- Ambient Snow & Daisy Canvas (Behind readable content) + Interactive Burst Canvas (On top) -->
   <canvas id="ambient-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-10" aria-hidden="true"></canvas>
   <canvas id="burst-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-[60]" aria-hidden="true"></canvas>
 
-  <!-- White Butterflies Layer (Above countdown gate; moves behind book once opened) -->
   <div id="butterfly-layer" class="fixed inset-0 pointer-events-none z-[55] overflow-hidden" aria-hidden="true"></div>
 
-  <!-- Desktop Floating Section Navigation Dots -->
   <nav id="section-nav" aria-label="Gift sections" class="fixed right-4 top-1/2 -translate-y-1/2 z-40 hidden md:flex flex-col gap-2.5 opacity-0 pointer-events-none transition-opacity duration-700">
     <a href="#bouquet-section" aria-label="Christmas 3D Daisy Bouquet" class="w-3 h-3 rounded-full bg-snowMist border border-frostBlue hover:bg-sunGold hover:border-sunGold transition shadow-sm" title="Christmas Daisy Bouquet"></a>
     <a href="#christmas-letter-section" aria-label="Christmas Love Letter" class="w-3 h-3 rounded-full bg-snowMist border border-frostBlue hover:bg-sunGold hover:border-sunGold transition shadow-sm" title="Christmas Love Letter"></a>
@@ -860,10 +818,6 @@
     <a href="#finale-section" aria-label="Final Christmas Surprise" class="w-3 h-3 rounded-full bg-snowMist border border-frostBlue hover:bg-sunGold hover:border-sunGold transition shadow-sm" title="Final Christmas Surprise"></a>
   </nav>
 
-  <!-- ============================================================
-       SECTION 1: CHRISTMAS COUNTDOWN GATE & AUTOMATIC UNLOCK REVEAL
-       Unlocks automatically Dec 25, 12:00 AM Philippine Time (UTC+8).
-       ============================================================ -->
   <section
     id="intro-overlay"
     aria-label="Christmas Countdown and Unlock Surprise"
@@ -873,13 +827,12 @@
     <div class="absolute inset-0 pointer-events-none" style="background: radial-gradient(circle at 50% 38%, rgba(255, 224, 102, 0.16) 0%, rgba(108, 160, 220, 0.14) 36%, rgba(8, 21, 43, 0) 70%);"></div>
 
     <div class="gate-center-wrap relative z-10 w-full max-w-2xl mx-auto flex flex-col items-center py-6">
-      <!-- Swaying Christmas Daisy Bouquet Centerpiece -->
+      
       <div id="intro-stage" class="relative w-44 h-44 sm:w-56 sm:h-56 md:w-64 md:h-64 flex-shrink-0 flex items-center justify-center mb-3 sm:mb-4 transition-all duration-1000">
         <div id="intro-halo" class="absolute inset-2 rounded-full border border-sunshine/45 opacity-70 scale-95 transition-all duration-1000 shadow-[0_0_55px_rgba(255,224,102,0.28)]"></div>
         <svg id="intro-svg" viewBox="0 0 320 320" class="w-full h-full overflow-visible countdown-bouquet-sway" aria-hidden="true"></svg>
       </div>
 
-      <!-- PHASE 1: LOCKED CHRISTMAS COUNTDOWN -->
       <div id="countdown-panel" class="w-full transition-all duration-1000">
         <span class="inline-flex items-center gap-1.5 px-4 py-1 rounded-full bg-white/10 border border-sunshine/40 text-sunshine text-[11px] sm:text-xs font-semibold tracking-[0.22em] uppercase mb-3">
           ✦ Christmas Countdown ✦
@@ -921,7 +874,6 @@
         </p>
       </div>
 
-      <!-- PHASE 2: AUTOMATIC CHRISTMAS UNLOCK GREETING -->
       <div id="unlock-panel" class="hidden w-full max-w-xl mx-auto">
         <p id="intro-subtitle" class="font-sans uppercase tracking-[0.24em] text-[11px] sm:text-xs text-sunshine opacity-0 transition-all duration-1000 mb-2.5">
           ✦ December 25 • Christmas Surprise Unlocked ✦
@@ -944,12 +896,8 @@
     </div>
   </section>
 
-  <!-- ============================================================
-       MAIN CHRISTMAS GIFT EXPERIENCE (HIDDEN UNTIL DEC 25 UNLOCK)
-       ============================================================ -->
   <main id="main-content" hidden inert aria-hidden="true" class="relative z-20 opacity-0 transition-opacity duration-1000">
 
-    <!-- SECTION 2: 3D CHRISTMAS DAISY BOUQUET -->
     <section
       id="bouquet-section"
       aria-label="Interactive 3D Christmas Daisy Bouquet"
@@ -977,7 +925,6 @@
           Our white daisies dressed for Christmas night wrapped in blue &amp; frost-white satin, glowing fairy lights, snowflakes, and golden stars. Swipe sideways to spin 360°, tap any daisy to bloom, or tap a golden star for Christmas sparkles.
         </p>
 
-        <!-- Interactive Three.js 3D Stage -->
         <div
           id="bouquet-3d-stage"
           class="bouquet-entrance relative w-full max-w-[660px] h-[min(54dvh,400px)] sm:h-[510px] md:h-[560px] mx-auto rounded-3xl overflow-hidden border border-frostBlue/30 bg-gradient-to-b from-snowMist/70 via-white/40 to-cream/50 shadow-[0_20px_60px_rgba(39,83,154,0.09)]"
@@ -999,7 +946,6 @@
           </div>
         </div>
 
-        <!-- Camera Presets & Wave Bloom Controls -->
         <div
           class="bouquet-entrance mt-5 sm:mt-6 grid grid-cols-2 sm:flex sm:flex-wrap items-center justify-center gap-2.5 sm:gap-3 max-w-md sm:max-w-none mx-auto"
           style="--delay: 580ms;"
@@ -1030,7 +976,6 @@
       </div>
     </section>
 
-    <!-- SECTION 3: LONG ROMANTIC CHRISTMAS LOVE LETTER -->
     <section
       id="christmas-letter-section"
       aria-label="Romantic Christmas Love Letter"
@@ -1078,7 +1023,6 @@
       </div>
     </section>
 
-    <!-- SECTION 4: A LITTLE MESSAGE — 10-PAGE CHRISTMAS LOVE STORYBOOK -->
     <section
       id="letter-section"
       aria-label="A Little Message – 10-Page Storybook"
@@ -1106,7 +1050,6 @@
           </p>
         </div>
 
-        <!-- 3D Hardcover Book Stage (View-Only; personalize inside LETTER_PAGES in JS) -->
         <div class="book-scene">
           <div id="letter-book-reveal" class="book-hardcover book-scroll-reveal">
             <div class="book-ribbon" aria-hidden="true"></div>
@@ -1118,7 +1061,7 @@
               aria-roledescription="book"
               aria-label="Ten-page romantic Christmas letter book"
             >
-              <!-- Inside Front Cover (Desktop Page 1 left side) -->
+              
               <div class="book-left-cover" aria-hidden="true">
                 <div class="w-full h-full rounded-xl border border-sunGold/45 p-6 flex flex-col items-center justify-center bg-white/55">
                   <svg class="w-20 h-20 mb-4 drop-shadow-sm" viewBox="0 0 100 100">
@@ -1149,7 +1092,6 @@
                 </div>
               </div>
 
-              <!-- 10 Dynamic 3D Turning Sheets Rendered Here -->
               <div id="book-sheets-container" class="book-sheets-layer"></div>
 
               <div class="book-spine-crease" aria-hidden="true"></div>
@@ -1157,7 +1099,6 @@
           </div>
         </div>
 
-        <!-- Book Controls & 10-Page Progress Dots -->
         <div class="scroll-reveal mt-11 sm:mt-10 flex flex-col items-center gap-4" style="--delay: 260ms;">
           <div class="flex items-center justify-center gap-2 sm:gap-5 w-full max-w-md">
             <button
@@ -1197,7 +1138,6 @@
       </div>
     </section>
 
-    <!-- SECTION 5A: CHRISTMAS WISHES -->
     <section
       id="wishes-section"
       aria-label="Christmas Wishes"
@@ -1229,7 +1169,6 @@
       </div>
     </section>
 
-    <!-- SECTION 5B: LITTLE REASONS TO SMILE -->
     <section
       id="reasons-section"
       aria-label="Little Reasons to Smile"
@@ -1261,7 +1200,6 @@
       </div>
     </section>
 
-    <!-- SECTION 5C: A GARDEN OF MEMORIES -->
     <section
       id="garden-section"
       aria-label="A Garden of Memories Animated Christmas Daisy Garden"
@@ -1300,7 +1238,6 @@
       </div>
     </section>
 
-    <!-- SECTION 5D: A SPECIAL WISH -->
     <section
       id="special-wish-section"
       aria-label="A Special Wish"
@@ -1366,7 +1303,6 @@
       </div>
     </section>
 
-    <!-- SECTION 5E: "WILL YOU BE MY CHRISTMAS?" (YES-ONLY) & DOWNLOADABLE CERTIFICATE -->
     <section
       id="ask-section"
       aria-label="Will you be my Christmas?"
@@ -1423,7 +1359,6 @@
       </div>
     </section>
 
-    <!-- SECTION 5F: FINAL CHRISTMAS SURPRISE -->
     <section
       id="finale-section"
       aria-label="Final Christmas Surprise"
@@ -1490,29 +1425,20 @@
     (() => {
       'use strict';
 
-      /* ============================================================
-         EDITABLE CONFIGURATION
-         Personalize the unlock timestamp, music file, certificate,
-         Christmas love letter, wishes, reasons, and finale here.
-         ============================================================ */
       const CHRISTMAS_CONFIG = {
-        // Exact Philippine Standard Time (Asia/Manila, UTC+8) unlock date
         unlockDateISO: '2026-12-25T00:00:00+08:00',
 
-        // Background music (no toggle button, unmuted autoplay)
         music: {
           src: 'KAMPANA NG SIMBAHAN.mp3',
           targetVolume: 0.62,
         },
 
-        // Yes-Only Christmas Question & Downloadable Keepsake Certificate
         certificate: {
           recipientName: 'My Yajaira', // Type her name here
           askedBy: 'Ray',
           question: 'Will you be my Christmas?',
         },
 
-        // Long Romantic Christmas Love Letter (Section 3)
         christmasLetter: {
           heading: 'To Someone Who Makes My Days a Little Brighter...',
           paragraphs: [
@@ -1529,7 +1455,6 @@
           signoff: 'Ray. ♡',
         },
 
-        // Section 5A: Christmas Wishes
         wishes: [
           {
             icon: '✦',
@@ -1563,7 +1488,6 @@
           },
         ],
 
-        // Section 5B: Little Reasons to Smile
         reasons: [
           {
             badge: 'Reason 01',
@@ -1597,14 +1521,12 @@
           },
         ],
 
-        // Section 5D: A Special Wish
         specialWish: {
           title: 'A Special Wish Beneath the Christmas Star',
           message:
             'If I could hang one star in the winter sky just for you, it would shine over every road you walk guiding you to peace when you are weary, joy when you least expect it, and a love that always feels safe, steady, and true.',
         },
 
-        // Section 5F: Final Christmas Surprise
         finale: {
           title: 'Merry Christmas, My Yajaira',
           body:
@@ -1657,9 +1579,6 @@
         'Starlight & daisies, just for you ♡',
       ];
 
-      /* ------------------------------------------------------------
-         1. UNMUTED AUTOPLAY BACKGROUND MUSIC (NO CONTROL BUTTON)
-         ------------------------------------------------------------ */
       const bgMusic = document.getElementById('bg-music');
       if (bgMusic) {
         if (CHRISTMAS_CONFIG.music.src) {
@@ -1704,11 +1623,9 @@
                 }
               })
               .catch(() => {
-                // Mobile browsers may block initial unmuted autoplay until first user gesture
               });
           }
         } catch (_) {
-          // Audio element unavailable or source not yet present
         }
       }
 
@@ -1728,10 +1645,6 @@
       });
       tryAutoplayMusic();
 
-      /* ------------------------------------------------------------
-         2. GLOBAL 60FPS AMBIENT SNOW, STARS & DAISY RAIN CANVAS
-            + TOP INTERACTIVE BURST CANVAS
-         ------------------------------------------------------------ */
       const ambientCanvas = document.getElementById('ambient-canvas');
       const aCtx = ambientCanvas ? ambientCanvas.getContext('2d') : null;
       const burstCanvas = document.getElementById('burst-canvas');
@@ -1941,7 +1854,6 @@
         requestAnimationFrame(animateAmbient);
         if (document.hidden) return;
 
-        // While countdown gate is visible, render snow & daisies above the night sky
         const snowCtx = !state.giftOpened && bCtx ? bCtx : aCtx;
         if (aCtx) aCtx.clearRect(0, 0, aWidth, aHeight);
         if (bCtx) bCtx.clearRect(0, 0, aWidth, aHeight);
@@ -2003,9 +1915,6 @@
         }
       }
 
-      /* ------------------------------------------------------------
-         3. GLOBAL WHITE BUTTERFLIES (2D AMBIENT, NON-BLOCKING)
-         ------------------------------------------------------------ */
       const butterflyLayer = document.getElementById('butterfly-layer');
       const butterflies = [];
 
@@ -2157,9 +2066,6 @@
         showLoveWhisper(cx, cy - 30, customWhisper || 'Merry Christmas! May all your wishes bloom ♡');
       }
 
-      /* ------------------------------------------------------------
-         4. CHRISTMAS GARLAND, COUNTDOWN (ASIA/MANILA UTC+8) & UNLOCK
-         ------------------------------------------------------------ */
       const introOverlay = document.getElementById('intro-overlay');
       const introSvg = document.getElementById('intro-svg');
       const introHalo = document.getElementById('intro-halo');
@@ -2212,7 +2118,6 @@
         }
       }
 
-      // Illustrated White & Yellow Daisy Bouquet in Blue & Frost-White Christmas Wrap (unique SVG IDs per instance)
       function renderChristmasBouquetSVG(targetSvg, idPrefix, withChristmasOrnaments = false) {
         if (!targetSvg) return;
         const ns = 'http://www.w3.org/2000/svg';
@@ -2306,7 +2211,6 @@
         });
       }
 
-      // Monotonic Clock Anchor synced to Asia/Manila UTC+8
       const UNLOCK_TIMESTAMP_MS = Date.parse(CHRISTMAS_CONFIG.unlockDateISO);
       const clockAnchorEpoch = Date.now();
       const clockAnchorPerf = performance.now();
@@ -2544,7 +2448,6 @@
           if (resizeGardenExternal) resizeGardenExternal();
         });
 
-        // Move ambient butterflies softly behind readable letters and cards
         if (butterflyLayer) {
           butterflyLayer.classList.remove('z-[55]');
           butterflyLayer.classList.add('z-[15]');
@@ -2571,9 +2474,6 @@
         openSurpriseBtn.addEventListener('click', revealGiftExperience);
       }
 
-      /* ------------------------------------------------------------
-         5. CINEMA-GRADE 3D CHRISTMAS DAISY & ROYAL-BLUE BOUQUET
-         ------------------------------------------------------------ */
       function init3DBouquet() {
         if (typeof THREE === 'undefined') return;
 
@@ -2590,7 +2490,6 @@
             powerPreference: 'high-performance',
           });
         } catch (_) {
-          // Graceful fallback if WebGL is unavailable
           return;
         }
 
@@ -2738,7 +2637,6 @@
         }
         const paperBumpMap = createPaperGrainTexture();
 
-        // Safe UV-parameterized sculpted petal geometry (prevents NaN vertices)
         function createSculptedPetalGeometry(length = 0.72, width = 0.22, baseHex = 0xebdfb8, midHex = 0xf8f9fc, tipHex = 0xffffff) {
           const safeLength = Math.max(0.001, Number(length) || 0.72);
           const safeWidth = Math.max(0.001, Number(width) || 0.22);
@@ -3003,7 +2901,6 @@
           }
         }
 
-        // Haute-Couture Layered Blue Bouquet Cover
         const wrapGroup = new THREE.Group();
         bouquetRoot.add(wrapGroup);
 
@@ -3144,7 +3041,6 @@
         skirtTrim.position.y = -3.05;
         wrapGroup.add(skirtTrim);
 
-        // Royal Sapphire Satin Bow & Frost-White Christmas Ribbon Accents
         const bowGroup = new THREE.Group();
         bowGroup.position.set(0, -1.68, 0.41);
         bouquetRoot.add(bowGroup);
@@ -3286,7 +3182,6 @@
           raycastTargets.push(whiteTail);
         });
 
-        // Spiraling Glowing Christmas Fairy Lights
         const fairyBulbs = [];
         const fairyPoints = [];
         const bulbGeom = new THREE.SphereGeometry(0.048, 10, 10);
@@ -3319,7 +3214,6 @@
           new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(fairyPoints), 64, 0.008, 5, false), foilEdgeMat)
         );
 
-        // 10 Interactive 3D Golden Stars
         function createStar3DGeometry(outerR = 0.165, innerR = 0.072) {
           const shape = new THREE.Shape();
           for (let i = 0; i < 10; i++) {
@@ -3369,7 +3263,6 @@
           raycastTargets.push(starMesh);
         }
 
-        // Falling 3D Crystalline Snowflakes
         const snowflakes3D = [];
         const snowFlakeMat3D = new THREE.MeshBasicMaterial({
           color: 0xffffff,
@@ -3386,7 +3279,6 @@
           snowflakes3D.push({ mesh: sf, speedY: 0.008 + Math.random() * 0.008, phase: Math.random() * Math.PI * 2 });
         }
 
-        // 4 Orbiting 3D White Butterflies
         const butterflies3D = [];
         const wingMat3D = new THREE.MeshPhysicalMaterial({
           color: 0xffffff,
@@ -3420,7 +3312,6 @@
           });
         }
 
-        // Floating/Raining 3D Mini Daisies
         const rainingDaisies3D = [];
         function createMini3DFloatingDaisy(paletteIdx) {
           const g = new THREE.Group();
@@ -3453,7 +3344,6 @@
           });
         }
 
-        // Floating 3D Petals
         const floatingPetals3D = [];
         for (let fp = 0; fp < (isMobile ? 12 : 20); fp++) {
           const mesh = new THREE.Mesh(petalGeoms[fp % petalGeoms.length], petalMaterial);
@@ -3481,7 +3371,6 @@
           }
         }
 
-        // 360° Drag (Touch scrolls vertically smoothly with pan-y & spins sideways cleanly)
         let targetRotY = 0;
         let currentRotY = 0;
         let targetRotX = 0.05;
@@ -3772,9 +3661,6 @@
         animate3D();
       }
 
-      /* ------------------------------------------------------------
-         6. GLOBAL CLICK & DRAG DAISY / STARLIGHT TRAIL
-         ------------------------------------------------------------ */
       document.addEventListener('click', (e) => {
         if (!state.giftOpened) return;
         if (e.target.closest('button, a, #bouquet-3d-stage, #garden-canvas, #intro-overlay, #letter-book-spread, #ask-card, #cert-result')) return;
@@ -3809,9 +3695,6 @@
         { passive: true }
       );
 
-      /* ------------------------------------------------------------
-         7. 10-PAGE CHRISTMAS LOVE & EMOTIONS STORYBOOK
-         ------------------------------------------------------------ */
       const LETTER_PAGES = [
         {
           roman: 'I',
@@ -4358,9 +4241,6 @@
         updateControls();
       }
 
-      /* ------------------------------------------------------------
-         8. LIVING INTERACTIVE DAISY GARDEN (CHRISTMAS SNOWFALL EDITION)
-         ------------------------------------------------------------ */
       const gardenCanvas = document.getElementById('garden-canvas');
       const gCtx = gardenCanvas ? gardenCanvas.getContext('2d') : null;
       let gWidth = 0;
@@ -4601,9 +4481,6 @@
         }
       }
 
-      /* ------------------------------------------------------------
-         9. YES-ONLY CHRISTMAS QUESTION & DOWNLOADABLE CERTIFICATE
-         ------------------------------------------------------------ */
       async function drawCertificate(name, answer, askedBy, question) {
         try {
           if (document.fonts && document.fonts.load) {
@@ -4614,7 +4491,6 @@
             ]);
           }
         } catch (_) {
-          // Proceed with system/fallback fonts if font loading fails
         }
 
         const canvas = document.createElement('canvas');
@@ -4622,13 +4498,11 @@
         canvas.height = 1350;
         const c = canvas.getContext('2d');
 
-        // Deep winter-blue matte background + warm ivory card
         c.fillStyle = '#15315B';
         c.fillRect(0, 0, 1080, 1350);
         c.fillStyle = '#FFFDF8';
         c.fillRect(40, 40, 1000, 1270);
 
-        // Double embossed gold borders
         c.strokeStyle = '#C9920E';
         c.lineWidth = 6;
         c.strokeRect(70, 70, 940, 1210);
@@ -4664,10 +4538,8 @@
         const script = (size) => `700 ${size}px "Dancing Script", cursive`;
         const serif = (size) => `italic ${size}px "Cormorant Garamond", serif`;
 
-        // Four corner white daisies
         [[140, 140], [940, 140], [140, 1210], [940, 1210]].forEach(([x, y]) => daisy(x, y, 62));
 
-        // Subtle winter-gold snowflakes along header
         c.fillStyle = '#DCEBFA';
         [[290, 155], [790, 155], [220, 620], [860, 620]].forEach(([sx, sy]) => {
           c.beginPath();
@@ -4743,9 +4615,6 @@
         }
       }
 
-      /* ------------------------------------------------------------
-         10. RENDER CHRISTMAS EDITORIAL SECTIONS & FINALE
-         ------------------------------------------------------------ */
       function initChristmasSections() {
         const clHeading = document.getElementById('christmas-letter-heading');
         const clBody = document.getElementById('christmas-letter-body');
@@ -4844,9 +4713,6 @@
         releaseWishBtn.addEventListener('click', () => triggerChristmasCelebration());
       }
 
-      /* ------------------------------------------------------------
-         11. BOOTSTRAP ON WINDOW LOAD
-         ------------------------------------------------------------ */
       window.onload = () => {
         window.scrollTo(0, 0);
         tryAutoplayMusic();
